@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Life Game</title>
+<meta name="description" content="Six tiny stick-figure games about game theory and irrational humans.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap">
+<style>
+:root{
+  --paper:#f1ebdc;--hi:#f9f5ea;--lo:#e4dcc7;--line:#2b2724;--soft:#6e675d;--faint:#a79f90;
+  --red:#b23a37;--blue:#3a3992;--grass:#5e8a4f;--yolk:#f2c94c;--grain:.28;
+  --wobble:255px 18px 225px 18px / 18px 225px 18px 255px;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;--body:'Kalam','Segoe Print','Bradley Hand',cursive;
+}
+:root[data-theme="dark"]{
+  --paper:#262329;--hi:#302c33;--lo:#1e1c21;--line:#ece6d6;--soft:#a9a295;--faint:#6f6a63;
+  --red:#e08a85;--blue:#a3a2e6;--grass:#8cbb7a;--yolk:#f6d467;--grain:.16;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--line);font-family:var(--body);font-weight:700;font-size:clamp(17px,1rem + .2vw,19px);line-height:1.5;overflow-x:hidden;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:calc(var(--grain) * .6);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .33  0 0 0 0 .27  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#app{position:relative;z-index:1}
+:focus-visible{outline:2.5px dashed var(--red);outline-offset:4px;border-radius:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px clamp(12px,3vw,32px) 4px;max-width:1080px;margin:0 auto}
+.grp{display:flex;gap:10px;align-items:center}
+.chip{display:inline-block;font-family:var(--hand);font-weight:700;font-size:clamp(19px,1rem + .4vw,23px);line-height:1.2;padding:.1em .8em .18em;border:2.5px solid var(--line-soft,var(--soft));border-radius:var(--wobble);transform:rotate(-1.2deg);background:var(--hi);color:var(--soft)}
+button.chip{cursor:pointer;color:var(--red);border-color:var(--red)}
+.ico{width:44px;height:44px;display:inline-grid;place-items:center;padding:0;border:2.4px solid var(--line);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;background:var(--hi);color:var(--line);cursor:pointer;transform:rotate(-3deg);transition:transform .16s}
+.ico:hover{transform:rotate(4deg) translateY(-1px)}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.i-moon{display:none}:root[data-theme="dark"] .i-sun{display:none}:root[data-theme="dark"] .i-moon{display:block}
+#soundBtn .i-on{display:none}#soundBtn[aria-pressed="true"] .i-on{display:inline}#soundBtn[aria-pressed="true"] .i-off{display:none}
+.stagewrap{display:flex;justify-content:center;max-width:1080px;margin:0 auto;padding:0 clamp(8px,2vw,24px)}
+canvas{display:block;max-width:100%}
+#panel{max-width:780px;margin:0 auto;padding:6px clamp(14px,3vw,24px) 64px}
+.lvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.meta{font-family:var(--hand);font-size:1.4em;color:var(--soft)}
+.big{font-family:var(--hand);font-size:clamp(27px,1.2rem + 1.3vw,38px);line-height:1.08;text-align:center;margin:8px 0 6px;text-wrap:balance}
+.sub{text-align:center;color:var(--soft);margin:0 auto 6px;max-width:56ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35em;font-family:var(--hand);font-weight:700;font-size:1.45em;line-height:1;min-height:52px;padding:.4em 1.1em .5em;color:var(--line);background:var(--hi);border:3px solid var(--line);border-radius:var(--wobble);cursor:pointer;transform:rotate(-.8deg);transition:transform .16s,background .16s}
+.btn:hover{transform:rotate(.6deg) translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn.good{background:color-mix(in oklab,var(--grass) 28%,var(--hi))}
+.btn.bad{background:color-mix(in oklab,var(--red) 24%,var(--hi))}
+.btn.ink{background:var(--red);color:var(--hi);border-color:var(--red)}
+.btn.small{font-size:1.15em;min-height:44px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
+.lvl{text-align:left;font:inherit;color:inherit;background:var(--hi);border:3px solid var(--line);border-radius:var(--wobble);padding:14px 18px 16px;cursor:pointer;transform:rotate(var(--tilt,-.6deg));display:grid;gap:2px;transition:transform .16s,background .16s}
+.lvl:hover{transform:rotate(.4deg) translateY(-2px);background:color-mix(in oklab,var(--yolk) 22%,var(--hi))}
+.lvl b{font-family:var(--hand);font-size:1.9em;line-height:1}
+.lvl .n{color:var(--red);font-family:var(--hand);font-size:1.2em;line-height:1}
+.lvl span:last-child{color:var(--soft);font-size:.92em}
+.lesson,.say,.card{border:3px solid var(--line);border-radius:var(--wobble);padding:12px 18px 14px;margin:18px 0;background:var(--hi)}
+.lesson{transform:rotate(-.4deg)}
+.say{border-color:var(--blue);transform:rotate(.4deg)}
+.card{transform:rotate(-.3deg)}
+h3{font-family:var(--hand);font-size:1.7em;line-height:1.1;margin:0 0 4px;color:var(--red)}
+.say h3{color:var(--blue)}
+.say p{margin:.2em 0 .6em}
+.lesson p,.card p{margin:.2em 0}
+.mx{border-collapse:collapse;margin:10px auto;font-family:var(--hand);font-size:1.3em;text-align:center}
+.mx th,.mx td{border:2.5px solid var(--line);padding:4px 14px}
+.mx th{color:var(--soft)}
+.mx td.w{background:color-mix(in oklab,var(--grass) 22%,var(--hi))}
+.tally{display:flex;justify-content:center;gap:28px;font-family:var(--hand);font-size:1.6em;line-height:1.2;flex-wrap:wrap}
+.tally .you{color:var(--red)}.tally .them{color:var(--blue)}
+.result{font-family:var(--hand);font-size:clamp(25px,1.1rem + 1vw,32px);line-height:1.15;text-align:center;margin:10px 0}
+.slider{max-width:520px;margin:10px auto}
+.slider input{width:100%;accent-color:var(--red);height:32px}
+.slider .split{display:flex;justify-content:space-between;font-family:var(--hand);font-size:1.5em}
+.fighters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:10px 0}
+.fighter{text-align:left;font:inherit;color:inherit;background:var(--hi);border:3px solid var(--line);border-radius:var(--wobble);padding:10px 14px;cursor:pointer;display:grid;gap:0}
+.fighter b{font-family:var(--hand);font-size:1.5em;line-height:1.05}
+.fighter span{color:var(--soft);font-size:.9em}
+.fighter[aria-pressed="true"]{background:color-mix(in oklab,var(--red) 20%,var(--hi));border-color:var(--red)}
+ol.rank{font-family:var(--hand);font-size:1.45em;line-height:1.25;margin:8px auto;max-width:420px}
+ol.rank li.me{color:var(--red)}
+.choices{display:grid;gap:10px;margin:12px 0}
+.choice{text-align:left;font:inherit;color:inherit;background:var(--hi);border:3px solid var(--line);border-radius:var(--wobble);padding:10px 16px;cursor:pointer;transition:transform .16s}
+.choice:hover{transform:rotate(-.4deg) translateY(-1px)}
+.choice.right{background:color-mix(in oklab,var(--grass) 26%,var(--hi))}
+.choice.wrong{background:color-mix(in oklab,var(--red) 18%,var(--hi));opacity:.8}
+.choice[disabled]{cursor:default}
+ul.ticks{padding-left:1.1em;margin:.3em 0}
+.copied{font-family:var(--hand);color:var(--grass);font-size:1.2em;margin-left:8px}
+.note{color:var(--soft);font-size:.85em;text-align:center}
+@media (prefers-reduced-motion:reduce){.btn,.lvl,.ico,.choice{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="chip" id="homeBtn" type="button" aria-label="back to all levels">the life game</button>
+    <div class="grp">
+      <button class="ico" id="themeBtn" type="button" aria-label="switch to dark mode" aria-pressed="false" title="lights off"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M5.4 18.6l1.7-1.7M16.9 7.1l1.7-1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1z"/></svg></button>
+      <button class="ico" id="soundBtn" type="button" aria-label="turn sound on" aria-pressed="false" title="sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="i-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="i-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+  </header>
+  <div class="stagewrap"><canvas id="stage" role="img" aria-label="stick figures playing the current game"></canvas></div>
+  <main id="panel" aria-live="polite"></main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PI = Math.PI, TAU = PI * 2;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const eo = t => 1 - Math.pow(1 - clamp(t), 3);
+  const rnd = Math.random;
+
+  const PALS = {
+    light: { paper: '#f1ebdc', hi: '#f9f5ea', lo: '#e4dcc7', line: '#2b2724', soft: '#6e675d', faint: '#a79f90', red: '#b23a37', blue: '#3a3992', grass: '#6f9a5e', yolk: '#f2c94c', orangeD: '#b2692b', blush: '#ee8f92', green: '#5e8a4f' },
+    dark: { paper: '#262329', hi: '#302c33', lo: '#1e1c21', line: '#ece6d6', soft: '#a9a295', faint: '#6f6a63', red: '#e08a85', blue: '#a3a2e6', grass: '#8cbb7a', yolk: '#f6d467', orangeD: '#ffd2a0', blush: '#f39da0', green: '#8cbb7a' }
+  };
+  let P = PALS.light;
+  const col = c => (c && P[c]) || c || P.line;
+
+  /* ── sound: tiny synth, off until the speaker is tapped ── */
+  const sfx = (() => {
+    let ac, nb, on = false; const last = {};
+    function ensure() {
+      if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C(); nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; }
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+    }
+    const ok = (k, gap) => { if (!on || !ac || ac.state !== 'running') return false; const n = performance.now(); if (n - (last[k] || 0) < gap) return false; last[k] = n; return true; };
+    function tone(f0, f1, dur, peak, delay) { const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .05); }
+    function noise(dur, f, peak) { const t = ac.currentTime, s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; fl.type = 'bandpass'; fl.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + dur + .05); }
+    return {
+      set on(v) { on = v; if (v) ensure(); }, get on() { return on; },
+      tock() { if (ok('tock', 70)) tone(400, 240, .1, .22); },
+      rustle() { if (ok('rustle', 200)) noise(.22, 3000, .05); },
+      win() { if (ok('win', 250)) { tone(520, 540, .14, .16); tone(700, 720, .2, .16, .1); } },
+      lose() { if (ok('lose', 250)) tone(330, 160, .35, .18); },
+      poof() { if (ok('poof', 200)) noise(.3, 900, .08); }
+    };
+  })();
+
+  /* ── canvas + rough ── */
+  const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+  const ready = !!window.rough, rc = ready ? rough.canvas(cv) : null;
+  const W = 1000, H = 500, GY = 440;
+  let k = 1, step = 0, TS = 1;
+  function fit() {
+    const w = cv.parentElement.clientWidth - 2;
+    const maxH = Math.max(230, Math.min(innerHeight * .5, 500));
+    const s = Math.max(.2, Math.min(w / W, maxH / H));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.style.width = Math.round(W * s) + 'px'; cv.style.height = Math.round(H * s) + 'px';
+    cv.width = Math.round(W * s * dpr); cv.height = Math.round(H * s * dpr); k = s * dpr;
+    TS = W * s < 620 ? 1.6 : 1;
+  }
+  function opt(seed, o) {
+    const r = Object.assign({ stroke: P.line, strokeWidth: 3, roughness: 1.45, bowing: 1.6, seed: ((seed + step * 977) % 2000000) + 1 }, o || {});
+    if (r.fill && r.fillStyle !== 'solid') { r.fillStyle = r.fillStyle || 'hachure'; r.hachureGap = r.hachureGap || 5; r.fillWeight = r.fillWeight || 2; if (r.hachureAngle == null) r.hachureAngle = -48 + (seed % 14); }
+    return r;
+  }
+  function txt(x, y, s, size, color, align) {
+    ctx.font = `700 ${Math.round(size * TS)}px Caveat, 'Segoe Print', cursive`; ctx.fillStyle = col(color);
+    ctx.textAlign = align || 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+  }
+  function wrap(s, n) {
+    const out = []; let line = '';
+    String(s).split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+    if (line) out.push(line); return out;
+  }
+
+  /* ── scene state ── */
+  let S;
+  function newScene() { try { scrollTo(0, 0); } catch (e) {} S = { figs: [], bubbles: [], balls: [], piles: [], floats: [], dots: [], under: null, over: null }; }
+  function fig(o) {
+    const f = Object.assign({ x: 500, y: GY, s: 1, color: 'line', armL: .35, armR: .35, mood: 'happy', label: '', acc: null, jump: 0, wave: false, walk: false, look: 0, alpha: 1 }, o || {});
+    f.tx = f.x; f.ty = f.y; f.tarmL = f.armL; f.tarmR = f.armR; f.seed = (rnd() * 1e6) | 0; f.ph = rnd() * TAU;
+    S.figs.push(f); return f;
+  }
+  const now = () => performance.now();
+  function say(f, text, ms) { S.bubbles = S.bubbles.filter(b => b.fig !== f); S.bubbles.push({ fig: f, text, t0: now(), until: now() + (ms || 2600), seed: (rnd() * 1e6) | 0 }); }
+  function floatT(x, y, text, color, size) { S.floats.push({ x, y, text, color: color || 'line', size: size || 34, t0: now() }); }
+  function confetti(x, y, n) { const cs = ['red', 'blue', 'yolk', 'grass', 'blush']; for (let i = 0; i < (n || 26); i++) S.dots.push({ x, y, vx: (rnd() - .5) * 340, vy: -120 - rnd() * 260, c: cs[i % cs.length], t0: now() }); }
+  function pose(f, l, r) { f.tarmL = l; f.tarmR = r; }
+  function hop(f) { f.jump = .001; }
+
+  /* ── drawing ── */
+  function drawGround() {
+    const pts = []; for (let x = -10; x <= 1010; x += 50) pts.push([x, GY + 4 + Math.sin(x * .02) * 2]);
+    rc.linearPath(pts, opt(11, { stroke: P.soft, strokeWidth: 2.4 }));
+    [[70, 0], [205, 1], [585, 2], [915, 3]].forEach(([x, i]) => { rc.line(x, GY + 5, x - 5, GY - 7, opt(30 + i, { stroke: P.grass, strokeWidth: 2 })); rc.line(x, GY + 5, x + 4, GY - 9, opt(40 + i, { stroke: P.grass, strokeWidth: 2 })); });
+  }
+  function drawFig(f, t, dt) {
+    const a = RM ? 1 : Math.min(1, dt * 7);
+    f.x = lerp(f.x, f.tx, a); f.y = lerp(f.y, f.ty, a); f.armL = lerp(f.armL, f.tarmL, a); f.armR = lerp(f.armR, f.tarmR, a);
+    if (f.jump > 0) { f.jump += dt * 2.4; if (f.jump >= 1 || RM) f.jump = 0; }
+    const s = f.s, c = col(f.color), bob = RM ? 0 : Math.sin(t * 2.2 + f.ph) * 2;
+    const jy = f.jump > 0 ? -Math.sin(f.jump * PI) * 46 * s : 0;
+    const x = f.x, y = f.y + jy;
+    const hr = 21 * s, hy = y - 150 * s + bob, sh = y - 116 * s + bob, hip = y - 62 * s;
+    ctx.save(); ctx.globalAlpha = f.alpha;
+    const sw = Math.max(2.2, 3.3 * s);
+    const walk = f.walk && !RM ? Math.sin(t * 10) * 14 * s : 0;
+    rc.line(x, hy + hr, x, hip, opt(f.seed + 1, { stroke: c, strokeWidth: sw }));
+    rc.line(x, hip, x - 20 * s + walk, y, opt(f.seed + 2, { stroke: c, strokeWidth: sw }));
+    rc.line(x, hip, x + 20 * s - walk, y, opt(f.seed + 3, { stroke: c, strokeWidth: sw }));
+    const L = 50 * s, wv = f.wave && !RM ? Math.sin(t * 9 + f.ph) * .4 : 0;
+    const aL = f.armL, aR = f.armR + wv;
+    rc.line(x, sh, x - Math.sin(aL) * L, sh + Math.cos(aL) * L, opt(f.seed + 4, { stroke: c, strokeWidth: sw }));
+    rc.line(x, sh, x + Math.sin(aR) * L, sh + Math.cos(aR) * L, opt(f.seed + 5, { stroke: c, strokeWidth: sw }));
+    rc.circle(x, hy, hr * 2, opt(f.seed, { stroke: c, strokeWidth: sw, fill: P.hi, fillStyle: 'solid' }));
+    face(x, hy, f, t);
+    acc(x, hy, hr, f);
+    if (f.label) txt(x, f.y + 32, f.label, 24 * Math.max(.8, s), f.color === 'line' ? 'soft' : f.color);
+    ctx.restore();
+  }
+  function face(x, y, f, t) {
+    const s = f.s, blink = !RM && ((t * 1000 + f.ph * 900) % 3900) < 130, lx = f.look * 3 * s;
+    ctx.fillStyle = P.line;
+    [-1, 1].forEach(d => { ctx.beginPath(); ctx.ellipse(x + d * 7 * s + lx, y - 3 * s, 2.6 * s, blink ? .7 : 3.4 * s, 0, 0, TAU); ctx.fill(); });
+    if (f.mood === 'happy' || f.mood === 'wow') { ctx.globalAlpha *= .55; ctx.fillStyle = P.blush; [-1, 1].forEach(d => { ctx.beginPath(); ctx.ellipse(x + d * 12 * s, y + 5 * s, 3.6 * s, 2.2 * s, 0, 0, TAU); ctx.fill(); }); ctx.globalAlpha /= .55; }
+    ctx.strokeStyle = P.line; ctx.lineWidth = 2.2 * s; ctx.beginPath();
+    const my = y + 8 * s;
+    if (f.mood === 'happy') ctx.arc(x + lx, my - 5 * s, 6 * s, .2 * PI, .8 * PI);
+    else if (f.mood === 'sad') ctx.arc(x + lx, my + 5 * s, 6 * s, 1.2 * PI, 1.8 * PI);
+    else if (f.mood === 'wow') ctx.ellipse(x + lx, my, 3 * s, 4 * s, 0, 0, TAU);
+    else if (f.mood === 'angry') { ctx.moveTo(x - 6 * s + lx, my + 1); ctx.lineTo(x + 6 * s + lx, my + 1); ctx.moveTo(x - 12 * s + lx, y - 12 * s); ctx.lineTo(x - 3 * s + lx, y - 8 * s); ctx.moveTo(x + 12 * s + lx, y - 12 * s); ctx.lineTo(x + 3 * s + lx, y - 8 * s); }
+    else { ctx.moveTo(x - 5 * s + lx, my); ctx.lineTo(x + 5 * s + lx, my); }
+    ctx.stroke();
+    if (f.acc === 'glasses') { ctx.lineWidth = 1.8 * s; ctx.beginPath(); ctx.arc(x - 7 * s + lx, y - 3 * s, 6 * s, 0, TAU); ctx.moveTo(x + 13 * s + lx, y - 3 * s); ctx.arc(x + 7 * s + lx, y - 3 * s, 6 * s, 0, TAU); ctx.moveTo(x - 1 * s + lx, y - 4 * s); ctx.lineTo(x + 1 * s + lx, y - 4 * s); ctx.stroke(); }
+  }
+  function acc(x, hy, hr, f) {
+    const s = f.s, top = hy - hr + 2 * s, a = f.acc;
+    if (a === 'crown') rc.polygon([[x - 14 * s, top], [x - 16 * s, top - 16 * s], [x - 7 * s, top - 8 * s], [x, top - 20 * s], [x + 7 * s, top - 8 * s], [x + 16 * s, top - 16 * s], [x + 14 * s, top]], opt(f.seed + 7, { fill: P.yolk, fillStyle: 'solid', strokeWidth: 2 }));
+    else if (a === 'tie') rc.polygon([[x, hy + hr + 2 * s], [x - 7 * s, hy + hr + 10 * s], [x, hy + hr + 36 * s], [x + 7 * s, hy + hr + 10 * s]], opt(f.seed + 7, { fill: P.red, fillStyle: 'solid', strokeWidth: 1.8 }));
+    else if (a === 'hat') { rc.rectangle(x - 15 * s, top - 26 * s, 30 * s, 24 * s, opt(f.seed + 7, { fill: P.line, hachureGap: 3.5, strokeWidth: 2 })); rc.line(x - 25 * s, top - 2 * s, x + 25 * s, top - 2 * s, opt(f.seed + 8, { strokeWidth: 2.6 })); }
+    else if (a === 'cap') { rc.arc(x, top + 8 * s, 42 * s, 30 * s, PI, TAU, true, opt(f.seed + 7, { fill: P.blue, hachureGap: 3.5, strokeWidth: 2 })); rc.line(x, top + 8 * s, x + 30 * s, top + 9 * s, opt(f.seed + 8, { strokeWidth: 2.6 })); }
+    else if (a === 'halo') rc.ellipse(x, top - 12 * s, 34 * s, 10 * s, opt(f.seed + 7, { stroke: P.orangeD, strokeWidth: 2.4 }));
+    else if (a === 'bow') { rc.polygon([[x + 12 * s, top + 4 * s], [x + 2 * s, top - 4 * s], [x + 2 * s, top + 10 * s]], opt(f.seed + 7, { fill: P.blush, fillStyle: 'solid', strokeWidth: 1.6 })); rc.polygon([[x + 12 * s, top + 4 * s], [x + 22 * s, top - 4 * s], [x + 22 * s, top + 10 * s]], opt(f.seed + 8, { fill: P.blush, fillStyle: 'solid', strokeWidth: 1.6 })); }
+    else if (a === 'cloud') { ctx.save(); ctx.strokeStyle = P.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x - 8 * s, top - 18 * s, 7 * s, PI * .8, PI * 2.1); ctx.arc(x + 4 * s, top - 22 * s, 9 * s, PI, PI * 2); ctx.arc(x + 15 * s, top - 16 * s, 6 * s, PI * 1.2, PI * 2.3); ctx.stroke(); ctx.restore(); }
+  }
+  function drawBubble(b, t) {
+    const f = b.fig, n = now(); const a = clamp((n - b.t0) / 200) * clamp((b.until - n) / 250); if (a <= 0) return;
+    const lines = wrap(b.text, TS > 1 ? 18 : 22), fs = 27 * TS;
+    ctx.font = `700 ${Math.round(fs)}px Caveat, cursive`;
+    const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 36, h = lines.length * fs + 20;
+    const dir = b.dir || (f.x < 500 ? 1 : -1);
+    const cx = clamp(f.x + dir * 70 * f.s, w / 2 + 8, W - w / 2 - 8);
+    const by = f.y - 190 * f.s, y0 = by - h;
+    ctx.save(); ctx.globalAlpha = a;
+    rc.line(cx - dir * w * .18, by - 4, f.x + dir * 12 * f.s, f.y - 176 * f.s, opt(b.seed + 1, { strokeWidth: 2.4 }));
+    rc.rectangle(cx - w / 2, y0, w, h, opt(b.seed, { fill: P.hi, fillStyle: 'solid', strokeWidth: 2.4 }));
+    lines.forEach((l, i) => txt(cx, y0 + 6 + fs * (i + 1) - 4, l, 27, 'line'));
+    ctx.restore();
+  }
+  function drawBall(b) {
+    const k2 = b.open ? (b.kind === 'split' ? P.green : P.red) : P.yolk;
+    const pop = b.t0 ? 1 + Math.max(0, .25 - (now() - b.t0) / 1200) : 1;
+    ctx.save(); ctx.translate(b.x, b.y); ctx.scale(pop, pop);
+    rc.circle(0, 0, 68, opt(b.seed || 5, { fill: k2, hachureGap: 4.5, strokeWidth: 2.8 }));
+    ctx.restore();
+    txt(b.x, b.y + 66, b.open ? b.kind : '?', 28, b.open ? (b.kind === 'split' ? 'green' : 'red') : 'soft');
+    if (b.tag) txt(b.x, b.y - 46, b.tag, 20, 'soft');
+  }
+  function drawPile(p) {
+    if (p.alpha <= 0) return;
+    ctx.save(); ctx.globalAlpha = p.alpha == null ? 1 : p.alpha;
+    const c = Math.min(10, Math.ceil(p.n / 10));
+    for (let i = 0; i < c; i++) rc.ellipse(p.x, GY - 8 - i * 9, 58, 18, opt(p.seed + i, { fill: P.yolk, fillStyle: 'solid', stroke: P.orangeD, strokeWidth: 2 }));
+    txt(p.x, GY - 30 - c * 9, String(Math.round(p.n)), 30, 'orangeD');
+    ctx.restore();
+  }
+  function drawFloats() {
+    const n = now();
+    S.floats = S.floats.filter(f => n - f.t0 < 1600);
+    S.floats.forEach(f => { const u = (n - f.t0) / 1600; ctx.save(); ctx.globalAlpha = 1 - u; txt(f.x, f.y - eo(u) * 50, f.text, f.size, f.color); ctx.restore(); });
+    S.dots = S.dots.filter(d => n - d.t0 < 1500);
+    S.dots.forEach(d => { const u = (n - d.t0) / 1000; ctx.fillStyle = col(d.c); ctx.globalAlpha = 1 - u / 1.5; ctx.beginPath(); ctx.arc(d.x + d.vx * u, d.y + d.vy * u + 380 * u * u, 4.5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; });
+  }
+
+  let raf = 0, lastF = 0, lastStep = 0;
+  function render(t, dt) {
+    if (!ready) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(k, 0, 0, k, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    drawGround();
+    if (S.under) S.under(t);
+    S.piles.forEach(drawPile);
+    S.balls.forEach(drawBall);
+    S.figs.forEach(f => drawFig(f, t, dt));
+    if (S.over) S.over(t);
+    S.bubbles = S.bubbles.filter(b => b.until > now());
+    S.bubbles.forEach(b => drawBubble(b, t));
+    drawFloats();
+  }
+  function frame(n) {
+    raf = requestAnimationFrame(frame);
+    if (n - lastF < 45) return;
+    const dt = Math.min(.12, (n - lastF) / 1000); lastF = n;
+    if (!RM && n - lastStep > 140) { step = (step + 1) % 3; lastStep = n; }
+    render(n / 1000, dt);
+  }
+  function startLoop() { if (!raf && ready) raf = requestAnimationFrame(frame); }
+  function stopLoop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopLoop(); else startLoop(); });
+
+  /* ── panel ── */
+  const panel = document.getElementById('panel');
+  let Hd = {}, cur = 0;
+  function setPanel(html, handlers) { panel.innerHTML = html; Hd = Object.assign({ home: menu, next: () => LV[cur + 1](), again: () => LV[cur](), copy: copySay }, handlers || {}); }
+  panel.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const fn = Hd[b.dataset.act]; if (fn) { sfx.tock(); fn(b.dataset.v, b); } });
+  panel.addEventListener('input', e => { if (Hd.input) Hd.input(e.target); });
+  const head = (n, t, meta) => `<div class="lvhead"><span class="chip">level ${n} · ${t}</span><span class="meta">${meta || ''}</span></div>`;
+  const lessonBox = (i) => `<div class="lesson"><h3>the lesson</h3><p>${LESSON[i]}</p></div><div class="say"><h3>say it like this</h3><p>“${SAY[i]}”</p><button class="btn small" data-act="copy" data-v="${i}">copy the line</button></div>`;
+  const endNav = n => `<div class="row"><button class="btn" data-act="again">play again</button>${n < 6 ? '<button class="btn ink" data-act="next">next level →</button>' : '<button class="btn ink" data-act="home">all levels</button>'}</div>`;
+  function copySay(v, b) {
+    const t = SAY[v] || '';
+    const done = () => { const s = document.createElement('span'); s.className = 'copied'; s.textContent = 'copied'; b.after(s); setTimeout(() => s.remove(), 1500); };
+    try { navigator.clipboard.writeText(t).then(done).catch(() => {}); } catch (e) {}
+  }
+
+  const LESSON = [
+    '',
+    'on paper, steal always wins. in real life, about half of people split. talk, guilt and reputation change the score.',
+    'the coin is 50/50. the human is predictable. learn what people default to. then bet on it.',
+    'the further an offer drifts from fair, the more people say no. even when no costs them. fair offers win more coins overall.',
+    'start nice. hit back once. forgive fast. stay easy to read. when people misread each other, forgive a little extra.',
+    'every deal has a hidden score: money + pride + fairness + fear of blame + face. find it. pay it.'
+  ];
+  const SAY = [
+    '',
+    'picture a game show. two people, one pot. each picks split or steal in secret. maths says steal, every time. yet half of real people split. so the maths is missing something. feelings.',
+    'a coin is random. people aren’t. most people call heads. know the habit and a coin flip turns into 60/40. every room has its own heads.',
+    'i have 100 coins. i offer you 1. maths says take it, free money. you’d say no just to punish me. that’s spite. that’s why fair deals close.',
+    'someone ran a tournament of computer programs. the winner was the simplest one. start nice. copy what the other side did last time. forgive fast. that’s how trust gets built.',
+    'every deal has a hidden score. pride, blame, fairness, face. find what they’re really scoring. then pay that.',
+    'game theory says people are rational. people aren’t. they split when maths says steal. they reject free money out of spite. they call heads. so add feelings to the maths. start nice, hit back once, forgive fast. and in every deal, find what the other person is really scoring.'
+  ];
+
+  /* ═════════ MENU ═════════ */
+  const LEVELS = [
+    ['split or steal', 'the prisoner’s dilemma'],
+    ['heads or tails', 'habits beat odds'],
+    ['ultimatum', 'spite is real'],
+    ['the tournament', 'how trust wins'],
+    ['founder mode', 'boss level · real deals'],
+    ['teach it', 'explain it in 60 seconds']
+  ];
+  function menu() {
+    cur = 0; newScene(); sfx.rustle();
+    const accs = ['crown', 'tie', 'glasses', 'cap', 'hat', 'bow'];
+    const cols = ['red', 'line', 'blue', 'line', 'blue', 'line'];
+    for (let i = 0; i < 6; i++) { const f = fig({ x: 110 + i * 156, s: .78, acc: accs[i], color: cols[i], mood: 'happy' }); if (i % 2 === 0) { f.wave = true; pose(f, .35, 2.5); } }
+    S.over = t => {
+      txt(500, 108, 'the life game', 78, 'red');
+      txt(500, TS > 1 ? 172 : 158, 'game theory for irrational humans', 32, 'soft');
+    };
+    setTimeout(() => S.figs[0] && say(S.figs[0], 'maths says be rational.', 2600), 600);
+    setTimeout(() => S.figs[5] && say(S.figs[5], 'lol. no.', 2400), 2200);
+    setPanel(`<p class="big">six tiny games. one big idea.</p>
+      <p class="sub">game theory assumes everyone plays like a robot. real people play with feelings. play each level, learn the trick, then teach it at dinner.</p>
+      <div class="levels">${LEVELS.map((l, i) => `<button class="lvl" style="--tilt:${(i % 2 ? .6 : -.6)}deg" data-act="go" data-v="${i + 1}"><span class="n">level ${i + 1}</span><b>${l[0]}</b><span>${l[1]}</span></button>`).join('')}</div>
+      <p class="note">from “game theory is the cheat code to life” by blank rascal</p>`, { go: v => LV[+v]() });
+  }
+
+  /* ═════════ LEVEL 1 · SPLIT OR STEAL ═════════ */
+  const NPC1 = [
+    { name: 'the nice guy', acc: 'cap', line: 'i always split. promise.', p: () => .85 },
+    { name: 'the shark', acc: 'tie', line: 'trust me bro. split.', p: () => .15 },
+    { name: 'the guilty one', acc: 'bow', line: 'i’d feel bad stealing.', p: () => .65 },
+    { name: 'the grudge', acc: 'hat', line: 'how did you play last round?', p: () => L1.last === 'steal' ? .1 : .75 },
+    { name: 'a total stranger', acc: 'glasses', line: '53% of people split. am i one?', p: () => .53 }
+  ];
+  let L1;
+  const mx = `<table class="mx" aria-label="payoffs: you, them"><tr><th></th><th>they split</th><th>they steal</th></tr><tr><th>you split</th><td>50 · 50</td><td>0 · 100</td></tr><tr><th>you steal</th><td>100 · 0</td><td>0 · 0</td></tr></table>`;
+  function lv1() {
+    cur = 1; newScene(); sfx.rustle();
+    L1 = { r: 0, you: 0, them: 0, last: null, splits: 0 };
+    S.you = fig({ x: 230, color: 'red', label: 'you', acc: 'crown' });
+    S.npc = fig({ x: 770, color: 'blue', look: -1 });
+    S.you.look = 1;
+    lv1round();
+  }
+  const tally1 = () => `<div class="tally"><span class="you">you: ${L1.you}</span><span class="them">them: ${L1.them}</span></div>`;
+  function lv1round() {
+    const n = NPC1[L1.r], f = S.npc;
+    f.acc = n.acc; f.label = n.name; f.mood = 'neutral'; pose(f, .35, .35); S.you.mood = 'neutral'; pose(S.you, .35, .35);
+    S.balls = [{ x: 400, y: 330, kind: '?', open: false, seed: 101, tag: 'yours' }, { x: 600, y: 330, kind: '?', open: false, seed: 202, tag: 'theirs' }];
+    setTimeout(() => say(f, n.line, 3800), 300);
+    setPanel(head(1, 'split or steal', `round ${L1.r + 1} / 5`) +
+      `<p class="big">100 coins on the table. pick in secret.</p>${mx}
+      <div class="row"><button class="btn good" data-act="pick" data-v="split">split</button><button class="btn bad" data-act="pick" data-v="steal">steal</button></div>${tally1()}`, { pick: lv1pick });
+  }
+  function lv1pick(v) {
+    const n = NPC1[L1.r], them = rnd() < n.p() ? 'split' : 'steal';
+    panel.querySelectorAll('[data-act="pick"]').forEach(b => b.disabled = true);
+    let a = 0, b2 = 0, msg;
+    if (v === 'split' && them === 'split') { a = 50; b2 = 50; msg = 'you both split. 50 each. the happy ending.'; }
+    else if (v === 'steal' && them === 'split') { a = 100; msg = 'you stole. 100 for you. they’ll remember.'; }
+    else if (v === 'split' && them === 'steal') { b2 = 100; msg = 'they stole. 0 for you. ouch.'; }
+    else msg = 'you both stole. nobody wins. that’s the nash equilibrium.';
+    L1.you += a; L1.them += b2; L1.last = v; if (them === 'split') L1.splits++;
+    const bl = S.balls;
+    setTimeout(() => { bl[0].open = true; bl[0].kind = v; bl[0].t0 = now(); sfx.tock(); }, 350);
+    setTimeout(() => {
+      bl[1].open = true; bl[1].kind = them; bl[1].t0 = now();
+      const you = S.you, npc = S.npc;
+      you.mood = a > 0 ? 'happy' : (v === 'steal' ? 'sad' : 'angry'); npc.mood = b2 > 0 ? 'happy' : (them === 'steal' ? 'sad' : 'angry');
+      if (a > 0) { hop(you); pose(you, 2.6, 2.6); floatT(you.x, 230, '+' + a, 'red'); }
+      if (b2 > 0) { hop(npc); pose(npc, 2.6, 2.6); floatT(npc.x, 230, '+' + b2, 'blue'); }
+      if (v === 'split' && them === 'split') { confetti(500, 300); sfx.win(); say(npc, 'see? split squad.', 2400); }
+      else if (them === 'steal' && v === 'split') { say(npc, 'nothing personal.', 2400); sfx.lose(); pose(you, .1, .1); }
+      else if (v === 'steal' && them === 'split') { say(npc, 'wow. ok.', 2400); pose(npc, .1, .1); sfx.lose(); }
+      else { say(npc, 'well that was dumb.', 2400); sfx.lose(); }
+      L1.r++;
+      setPanel(head(1, 'split or steal', `round ${L1.r} / 5`) + `<p class="result">${msg}</p>${tally1()}
+        <div class="row">${L1.r < 5 ? '<button class="btn ink" data-act="more">next player →</button>' : '<button class="btn ink" data-act="end">see what happened</button>'}</div>`,
+        { more: lv1round, end: lv1end });
+    }, 1300);
+  }
+  function lv1end() {
+    S.balls = []; S.npc.label = 'the npcs'; S.npc.acc = null;
+    pose(S.you, .35, .35); S.you.mood = 'wow';
+    say(S.you, `they split ${L1.splits} of 5 times.`, 4000);
+    setPanel(head(1, 'split or steal', 'done') + `<p class="big">you scored ${L1.you}. they scored ${L1.them}.</p>
+      <p class="sub">the npcs split ${L1.splits} of 5 times. a perfect robot would have stolen every time. on golden balls, 53% of real players chose split.</p>` + lessonBox(1) + endNav(1));
+  }
+
+  /* ═════════ LEVEL 2 · HEADS OR TAILS ═════════ */
+  let L2;
+  function lv2() {
+    cur = 2; newScene(); sfx.rustle();
+    L2 = { r: 0, hits: 0, heads: 0, flipT: 0 };
+    S.you = fig({ x: 260, color: 'red', label: 'you', acc: 'crown', look: 1 });
+    S.npc = fig({ x: 740, color: 'blue', label: 'the caller', acc: 'cap', look: -1 });
+    S.over = t => {
+      const u = L2.flipT ? clamp((now() - L2.flipT) / 900) : 1;
+      const yy = 250 - Math.sin(u * PI) * 110, sy = RM ? 1 : Math.abs(Math.cos(t * (u < 1 ? 14 : 1.4)));
+      ctx.save(); ctx.translate(500, yy); ctx.scale(1, Math.max(.15, sy));
+      rc.circle(0, 0, 70, opt(77, { fill: P.yolk, hachureGap: 4, stroke: P.orangeD, strokeWidth: 2.6 }));
+      rc.circle(0, 0, 42, opt(78, { stroke: P.orangeD, strokeWidth: 1.8 }));
+      ctx.restore();
+    };
+    lv2round();
+  }
+  function lv2round() {
+    S.npc.mood = 'neutral'; S.you.mood = 'neutral'; pose(S.npc, .35, .35); pose(S.you, .35, .35);
+    setPanel(head(2, 'heads or tails', `flip ${L2.r + 1} / 10 · read them right: ${L2.hits}`) +
+      `<p class="big">they’re about to call the coin. what will they say?</p>
+      <p class="sub">read the person. the coin doesn’t matter.</p>
+      <div class="row"><button class="btn" data-act="g" data-v="heads">they’ll say heads</button><button class="btn" data-act="g" data-v="tails">they’ll say tails</button></div>`, { g: lv2guess });
+  }
+  function lv2guess(v) {
+    panel.querySelectorAll('[data-act="g"]').forEach(b => b.disabled = true);
+    const call = rnd() < .6 ? 'heads' : 'tails'; if (call === 'heads') L2.heads++;
+    L2.flipT = now(); pose(S.npc, .35, 2.7); hop(S.npc);
+    setTimeout(() => {
+      say(S.npc, call + '!', 1800);
+      const hit = call === v; if (hit) L2.hits++;
+      S.you.mood = hit ? 'happy' : 'sad'; if (hit) { hop(S.you); floatT(S.you.x, 230, 'read them!', 'red', 30); sfx.win(); } else sfx.lose();
+      L2.r++;
+      if (L2.r >= 10) setTimeout(lv2end, 1100);
+      else setTimeout(lv2round, 1100);
+    }, 800);
+  }
+  function lv2end() {
+    say(S.npc, 'heads feels first. idk.', 3200);
+    setPanel(head(2, 'heads or tails', 'done') + `<p class="big">you read them right ${L2.hits} of 10 times.</p>
+      <p class="sub">they called heads ${L2.heads} of 10 times. most people lean heads, so “always guess heads” wins about 6 in 10.</p>
+      <div class="card"><h3>your business “heads”</h3><ul class="ticks">
+      <li>“will revert” usually means a soft no, unless it has a date</li>
+      <li>“send the deck” is often a polite exit</li>
+      <li>“love it, let’s do it” means one more approval is left</li>
+      <li>invoices land late by default</li></ul></div>` + lessonBox(2) + endNav(2));
+  }
+
+  /* ═════════ LEVEL 3 · ULTIMATUM ═════════ */
+  let L3;
+  const acceptP = sh => sh <= 50 ? .98 : Math.max(.02, 1 - Math.pow((sh - 50) / 49, .8));
+  function lv3() {
+    cur = 3; newScene(); sfx.rustle();
+    L3 = { r: 0, you: 0, them: 0, share: 70, greedy: false, yes: 0 };
+    S.you = fig({ x: 170, color: 'red', label: 'you', acc: 'crown', look: 1 });
+    S.npc = fig({ x: 830, color: 'blue', label: 'them', acc: 'glasses', look: -1 });
+    lv3round();
+  }
+  function lv3round() {
+    S.npc.mood = 'neutral'; S.you.mood = 'happy'; pose(S.npc, .35, .35); pose(S.you, .35, .35);
+    S.piles = [{ x: 500, n: 100, seed: 300, alpha: 1 }];
+    setPanel(head(3, 'ultimatum', `round ${L3.r + 1} / 5 · you: ${L3.you} · them: ${L3.them}`) +
+      `<p class="big">you split 100 coins. they say yes or no. no means nobody gets anything.</p>
+      <div class="slider"><div class="split"><span style="color:var(--red)">you keep <b id="k1">${L3.share}</b></span><span style="color:var(--blue)">they get <b id="k2">${100 - L3.share}</b></span></div>
+      <input type="range" id="sh" min="50" max="99" value="${L3.share}" aria-label="how many coins you keep"></div>
+      <div class="row"><button class="btn ink" data-act="offer">make the offer</button></div>`,
+      {
+        offer: lv3offer, input: el => {
+          if (el.id !== 'sh') return; L3.share = +el.value; document.getElementById('k1').textContent = L3.share; document.getElementById('k2').textContent = 100 - L3.share;
+          S.npc.mood = L3.share > 80 ? 'angry' : L3.share > 62 ? 'neutral' : 'happy';
+        }
+      });
+  }
+  function lv3offer() {
+    panel.querySelectorAll('[data-act="offer"],#sh').forEach(b => b.disabled = true);
+    const sh = L3.share, p = acceptP(sh) * (L3.greedy ? .75 : 1), yes = rnd() < p;
+    S.piles = [{ x: 330, n: sh, seed: 310, alpha: 1 }, { x: 670, n: 100 - sh, seed: 320, alpha: 1 }];
+    say(S.npc, sh >= 80 ? 'are you kidding me?' : 'hmm...', 1300);
+    setTimeout(() => {
+      if (yes) {
+        L3.you += sh; L3.them += 100 - sh; L3.yes++;
+        S.npc.mood = sh > 70 ? 'neutral' : 'happy'; pose(S.npc, .35, 2.5); say(S.npc, sh > 70 ? 'fine. deal.' : 'deal!', 2200);
+        hop(S.you); floatT(S.you.x, 230, '+' + sh, 'red'); floatT(S.npc.x, 230, '+' + (100 - sh), 'blue'); sfx.win();
+      } else {
+        S.npc.mood = 'angry'; pose(S.npc, 2.2, 2.2); say(S.npc, 'no. now nobody gets anything.', 2600);
+        S.you.mood = 'sad'; S.piles.forEach(p2 => p2.alpha = .18); floatT(500, 300, 'poof', 'soft', 40); sfx.poof();
+      }
+      L3.greedy = sh >= 75; L3.r++;
+      setPanel(head(3, 'ultimatum', `round ${L3.r} / 5 · you: ${L3.you} · them: ${L3.them}`) +
+        `<p class="result">${yes ? `they took it. you keep ${sh}.` : `they said no to ${100 - sh} free coins. spite wins.`}</p>
+        ${L3.greedy && L3.r < 5 ? '<p class="sub">they’ll remember that offer next round.</p>' : ''}
+        <div class="row">${L3.r < 5 ? '<button class="btn ink" data-act="more">next round →</button>' : '<button class="btn ink" data-act="end">see what happened</button>'}</div>`,
+        { more: lv3round, end: lv3end });
+    }, 1400);
+  }
+  function lv3end() {
+    S.piles = []; S.figs = []; S.bubbles = [];
+    const bars = [50, 60, 70, 80, 90, 99];
+    S.over = t => {
+      txt(500, 70, 'chance they say yes (this game’s model)', 30, 'soft');
+      bars.forEach((v, i) => {
+        const x = 140 + i * 145, h = acceptP(v) * 290;
+        rc.rectangle(x - 40, GY - h, 80, h, opt(500 + i, { fill: v <= 60 ? P.green : v >= 90 ? P.red : P.yolk, hachureGap: 6, strokeWidth: 2.6 }));
+        txt(x, GY - h - 12, Math.round(acceptP(v) * 100) + '%', 28, 'line');
+        txt(x, GY + 34, v + '/' + (100 - v), 28, 'soft');
+      });
+    };
+    setPanel(head(3, 'ultimatum', 'done') + `<p class="big">you took home ${L3.you} coins. ${L3.yes} of 5 offers landed.</p>
+      <p class="sub">a pure maths player expects 495, by offering 99/1 every time. humans don’t play that game.</p>` + lessonBox(3) +
+      `<div class="card"><h3>founder version</h3><p>buying a studio at 1.5 to 2x revenue. your math says fair. the founder hears “you’re worth 1.5x”. so split two pots: hold firm on money, be generous on face. title. name on the door. team protected.</p></div>` + endNav(3));
+  }
+
+  /* ═════════ LEVEL 4 · THE TOURNAMENT ═════════ */
+  const STR = [
+    { id: 'saint', n: 'the saint', short: 'saint', d: 'always splits', acc: 'halo' },
+    { id: 'shark', n: 'the shark', short: 'shark', d: 'always steals', acc: 'tie' },
+    { id: 'mirror', n: 'tit for tat', short: 'tit for tat', d: 'starts nice. copies your last move.', acc: 'glasses' },
+    { id: 'generous', n: 'generous tit for tat', short: 'generous', d: 'copies you, but forgives 1 in 3 steals', acc: 'cap' },
+    { id: 'grudge', n: 'the grudge', short: 'grudge', d: 'nice until you steal once. then never again.', acc: 'hat' },
+    { id: 'moody', n: 'the moody one', short: 'moody', d: 'flips a coin every round', acc: 'cloud' }
+  ];
+  function move(id, me, op) {
+    const last = op[op.length - 1];
+    switch (id) {
+      case 'saint': return 1;
+      case 'shark': return 0;
+      case 'mirror': return op.length ? last : 1;
+      case 'generous': return !op.length || last ? 1 : (rnd() < 1 / 3 ? 1 : 0);
+      case 'grudge': return op.includes(0) ? 0 : 1;
+      default: return rnd() < .5 ? 1 : 0;
+    }
+  }
+  const PAY = (a, b) => a && b ? [3, 3] : a && !b ? [0, 5] : !a && b ? [5, 0] : [1, 1];
+  function match(A, B, noise) {
+    const ha = [], hb = []; let sa = 0, sb = 0;
+    for (let r = 0; r < 20; r++) {
+      let a = move(A, ha, hb), b = move(B, hb, ha);
+      if (noise) { if (rnd() < .1) a = 1 - a; if (rnd() < .1) b = 1 - b; }
+      ha.push(a); hb.push(b); const [x, y] = PAY(a, b); sa += x; sb += y;
+    }
+    return [sa, sb];
+  }
+  function league(noise) {
+    const tot = STR.map(() => 0), REP = 40;
+    for (let rep = 0; rep < REP; rep++)
+      for (let i = 0; i < STR.length; i++)
+        for (let j = i; j < STR.length; j++) {
+          const [a, b] = match(STR[i].id, STR[j].id, noise);
+          if (i === j) tot[i] += (a + b) / 2; else { tot[i] += a; tot[j] += b; }
+        }
+    return tot.map(v => Math.round(v / REP));
+  }
+  let L4;
+  function lv4() {
+    cur = 4; newScene(); sfx.rustle();
+    L4 = { pick: 'mirror', noise: false, res: null, t0: 0 };
+    STR.forEach((s, i) => fig({ x: 105 + i * 158, s: .72, acc: s.acc, color: 'line', mood: 'neutral' }));
+    S.over = t => {
+      const u = L4.res ? clamp((now() - L4.t0) / 1400) : 0, max = L4.res ? Math.max(...L4.res) : 1, min = L4.res ? Math.min(...L4.res) : 0;
+      STR.forEach((s, i) => {
+        const x = 105 + i * 158, f = S.figs[i];
+        f.color = s.id === L4.pick ? 'red' : 'line';
+        const h = L4.res ? eo(u) * (40 + ((L4.res[i] - min) / Math.max(1, max - min)) * 170) : 0;
+        if (h > 2) rc.rectangle(x - 46, GY - h, 92, h, opt(600 + i, { fill: s.id === L4.pick ? P.red : P.faint, hachureGap: 7, strokeWidth: 2.4 }));
+        f.ty = GY - h;
+        txt(x, GY + 30, s.short, 24, s.id === L4.pick ? 'red' : 'soft');
+        if (L4.res && u >= 1 && TS === 1) txt(x, GY + 56, L4.res[i] + ' pts', 22, 'soft');
+      });
+      if (!L4.res) txt(500, 90, 'pick a fighter. then run the league.', 32, 'soft');
+    };
+    lv4panel();
+  }
+  function lv4panel() {
+    setPanel(head(4, 'the tournament', 'axelrod’s experiment, remixed') +
+      `<p class="big">six players. everyone plays everyone. 20 rounds of split or steal.</p>
+      <p class="sub">both split = 3 each. you steal while they split = 5 for you, 0 for them. both steal = 1 each. pick the strategy you think wins.</p>
+      <div class="fighters">${STR.map(s => `<button class="fighter" data-act="f" data-v="${s.id}" aria-pressed="${s.id === L4.pick}"><b>${s.n}</b><span>${s.d}</span></button>`).join('')}</div>
+      <div class="row"><button class="btn" data-act="noise" aria-pressed="${L4.noise}">${L4.noise ? '✓ ' : ''}humans misread 10% of moves</button>
+      <button class="btn ink" data-act="run">run the league</button></div>`,
+      { f: v => { L4.pick = v; L4.res = null; S.figs.forEach(f => { f.ty = GY; f.mood = 'neutral'; f.wave = false; pose(f, .35, .35); }); lv4panel(); }, noise: () => { L4.noise = !L4.noise; L4.res = null; S.figs.forEach(f => { f.ty = GY; }); lv4panel(); }, run: lv4run });
+  }
+  function lv4run() {
+    L4.res = league(L4.noise); L4.t0 = now();
+    const order = STR.map((s, i) => [s, L4.res[i], i]).sort((a, b) => b[1] - a[1]);
+    const myRank = order.findIndex(o => o[0].id === L4.pick) + 1;
+    const win = order[0];
+    S.figs.forEach((f, i) => { f.mood = i === win[2] ? 'happy' : L4.res[i] < order[3][1] ? 'sad' : 'neutral'; f.wave = false; pose(f, .35, .35); });
+    setTimeout(() => { const wf = S.figs[win[2]]; hop(wf); wf.wave = true; pose(wf, .35, 2.5); say(wf, '#1. nice + firm.', 2600); confetti(wf.x, 200); sfx.win(); }, 1500);
+    const shark = order.findIndex(o => o[0].id === 'shark') + 1;
+    setPanel(head(4, 'the tournament', L4.noise ? 'with misreads' : 'perfect information') +
+      `<p class="big">${win[0].n} wins. your pick finished #${myRank}.</p>
+      <ol class="rank">${order.map(o => `<li class="${o[0].id === L4.pick ? 'me' : ''}">${o[0].n} · ${o[1]} pts</li>`).join('')}</ol>
+      <p class="sub">${shark > 2 ? `the shark finished #${shark}. stealing wins single rounds. it loses the long game, because everyone stops trusting it.` : `the shark finished #${shark} this run. it feeds on the saint and the moody one. in a room of firm players, it sinks.`} ${L4.noise ? 'with misreads on, strict copycats can spiral into revenge loops. watch the generous one.' : 'now turn on misreads and run it again.'}</p>
+      <p class="note">the dice are live. each run plays 40 full leagues, so results shift a little.</p>
+      <div class="row"><button class="btn" data-act="back">change fighter</button><button class="btn" data-act="noise2">${L4.noise ? 'turn misreads off' : 'turn misreads on'} and rerun</button></div>` +
+      lessonBox(4) + endNav(4),
+      { back: () => { L4.res = null; S.figs.forEach(f => { f.ty = GY; f.mood = 'neutral'; f.wave = false; pose(f, .35, .35); }); lv4panel(); }, noise2: () => { L4.noise = !L4.noise; lv4run(); } });
+  }
+
+  /* ═════════ LEVEL 5 · FOUNDER MODE ═════════ */
+  const CARDS = [
+    { npc: 'the proud founder', acc: 'crown', line: 'my team is my family.', sit: 'a studio founder counters your acquisition offer at 4x revenue.', ch: ['argue the multiple with comps', 'hold the money. give title, name on the door, team protected', 'walk away today'], ok: 1, why: 'hidden payoff: pride. keep the money pot firm. make the face pot generous.' },
+    { npc: 'the blame-avoider', acc: 'tie', line: 'let me check internally.', sit: 'a brand asks for a “small free pilot”.', ch: ['do it free and hope', 'refuse all pilots', 'paid, two weeks, one metric. auto-renews if it hits'], ok: 2, why: 'hidden payoff: not being blamed. shrink the risk. make the yes easy to defend.' },
+    { npc: 'the spiteful client', acc: 'glasses', line: 'this felt expensive.', sit: 'a client asks for 30% off after you delivered.', ch: ['keep the price. add a small bonus they can show their boss', 'cave and give 30%', 'send a legal notice'], ok: 0, why: 'hidden payoff: feeling they won something. give a win. keep the price.' },
+    { npc: 'the ghost', acc: 'cloud', line: 'will revert.', sit: 'a work-trial candidate goes quiet.', ch: ['chase them three times', 'one message: reply 1 to go, 2 for later, 3 for no. hamper either way', 'go silent too'], ok: 1, why: 'hidden payoff: dodging an awkward no. make no cheap to say.' },
+    { npc: 'the jam partner', acc: 'cap', line: 'it was a small one.', sit: 'a studio in your 90-day jam pitches your client solo.', ch: ['end the partnership', 'ignore it', 'pause shared leads for one round. say why. reopen when they split'], ok: 2, why: 'tit for tat: hit back once, clearly. then forgive fast.' },
+    { npc: 'the nervous investor', acc: 'hat', line: 'so... how’s it going?', sit: 'you had a bad month. an investor goes cold.', ch: ['send the bad news first. then the fix. then the upside', 'stay quiet until it’s fixed', 'round the numbers up'], ok: 0, why: 'hidden payoff: fear of a surprise. clarity is the trait they score.' }
+  ];
+  let L5;
+  function lv5() {
+    cur = 5; newScene(); sfx.rustle();
+    L5 = { i: 0, score: 0 };
+    S.you = fig({ x: 250, color: 'red', label: 'you', acc: 'crown', look: 1 });
+    S.npc = fig({ x: 750, color: 'blue', look: -1 });
+    lv5card();
+  }
+  function lv5card() {
+    const c = CARDS[L5.i], f = S.npc;
+    f.acc = c.acc; f.label = c.npc; f.mood = 'neutral'; pose(f, .35, .35); S.you.mood = 'neutral'; pose(S.you, .35, .35);
+    f.x = 1100; f.tx = 750; f.walk = true; setTimeout(() => { f.walk = false; say(f, c.line, 3600); }, 700);
+    setPanel(head(5, 'founder mode', `card ${L5.i + 1} / ${CARDS.length} · score ${L5.score}`) +
+      `<p class="big">${c.sit}</p><p class="sub">what are they really scoring? pick your move.</p>
+      <div class="choices">${c.ch.map((t, j) => `<button class="choice" data-act="c" data-v="${j}">${t}</button>`).join('')}</div>`, { c: lv5pick });
+  }
+  function lv5pick(v) {
+    const c = CARDS[L5.i], right = +v === c.ok;
+    panel.querySelectorAll('.choice').forEach((b, j) => { b.disabled = true; if (j === c.ok) b.classList.add('right'); else if (j === +v) b.classList.add('wrong'); });
+    if (right) { L5.score++; S.npc.mood = 'happy'; hop(S.npc); hop(S.you); S.you.mood = 'happy'; pose(S.npc, .35, 2.4); say(S.npc, 'ok. that works for me.', 2400); sfx.win(); confetti(500, 260, 16); }
+    else { S.npc.mood = 'angry'; S.you.mood = 'wow'; pose(S.npc, 2.2, 2.2); say(S.npc, 'hmm. no.', 2200); sfx.lose(); }
+    L5.i++;
+    const last = L5.i >= CARDS.length;
+    panel.insertAdjacentHTML('beforeend', `<div class="card"><h3>${right ? 'nice read.' : 'not quite.'}</h3><p>${c.why}</p></div>
+      <div class="row"><button class="btn ink" data-act="${last ? 'end' : 'more'}">${last ? 'final score' : 'next card →'}</button></div>`);
+    Hd.more = lv5card; Hd.end = lv5end;
+  }
+  function lv5end() {
+    S.npc.label = ''; S.npc.acc = null; S.npc.mood = 'happy'; S.you.mood = 'happy'; hop(S.you); S.you.wave = true; pose(S.you, .35, 2.5);
+    say(S.you, `${L5.score} / ${CARDS.length}. founder brain.`, 3500); confetti(250, 200);
+    setPanel(head(5, 'founder mode', 'done') + `<p class="big">you read ${L5.score} of ${CARDS.length} players right.</p>` + lessonBox(5) + endNav(5));
+  }
+
+  /* ═════════ LEVEL 6 · TEACH IT ═════════ */
+  function lv6() {
+    cur = 6; newScene(); sfx.rustle();
+    const you = fig({ x: 470, color: 'red', label: 'you', acc: 'crown', look: 1 }); pose(you, .35, 2.1);
+    const crowd = [70, 165, 260, 355].map((x, i) => fig({ x, s: .62, color: i % 2 ? 'blue' : 'line', acc: ['cap', 'bow', 'glasses', 'hat'][i], mood: 'neutral', look: 1 }));
+    S.under = t => {
+      rc.rectangle(560, 110, 380, 250, opt(900, { fill: P.hi, fillStyle: 'solid', strokeWidth: 3 }));
+      rc.line(560 + 130, 150, 560 + 130, 350, opt(901, { strokeWidth: 2.4 }));
+      rc.line(570, 220, 930, 220, opt(902, { strokeWidth: 2.4 }));
+      txt(750, 145, 'they split · they steal', 24, 'soft');
+      txt(625, 200, 'split', 26, 'green'); txt(625, 300, 'steal', 26, 'red');
+      txt(755, 200, '3 · 3', 30, 'line'); txt(870, 200, '0 · 5', 30, 'line');
+      txt(755, 300, '5 · 0', 30, 'line'); txt(870, 300, '1 · 1', 30, 'line');
+      rc.line(940, 360, 620, 380, opt(903, { stroke: P.faint, strokeWidth: 2 }));
+    };
+    const lines = ['maths says steal.', 'half of people split.', 'feelings are in the score.', 'start nice. forgive fast.'];
+    lines.forEach((l, i) => setTimeout(() => { if (cur !== 6) return; say(you, l, 2400); }, 600 + i * 2700));
+    setTimeout(() => { if (cur !== 6) return; crowd.forEach((f, i) => { f.mood = 'wow'; floatT(f.x, GY - 125, '!', 'red', 36); }); }, 6000);
+    setTimeout(() => { if (cur !== 6) return; crowd.forEach(f => { f.mood = 'happy'; hop(f); }); }, 9500);
+    setPanel(head(6, 'teach it', 'explain it in 60 seconds') +
+      `<p class="big">you now know more game theory than most people at the table.</p>
+      <div class="say"><h3>the 60-second version</h3><p>“${SAY[6]}”</p><button class="btn small" data-act="copy" data-v="6">copy the script</button></div>
+      <div class="card"><h3>play it live at dinner</h3><ul class="ticks">
+      <li><b>split or steal:</b> two people, one chocolate bar. each writes split or steal in secret. reveal together.</li>
+      <li><b>ultimatum:</b> hand one person 10 coins. they offer a split. the other says yes or no. watch who rejects 8/2.</li>
+      <li><b>heads or tails:</b> before each flip, guess what the caller will say. guess heads. you’ll win more than half.</li></ul></div>
+      <div class="card"><h3>four lines to remember</h3><ul class="ticks">
+      <li>find the hidden payoff.</li><li>make the game repeat.</li><li>start nice. hit back once.</li><li>forgive fast. stay easy to read.</li></ul></div>
+      <p class="sub">share this page. let them play level 1 before you explain anything. the game does the teaching.</p>` + endNav(6));
+  }
+
+  const LV = [menu, lv1, lv2, lv3, lv4, lv5, lv6, menu];
+
+  /* ── chrome: home, theme, sound ── */
+  document.getElementById('homeBtn').addEventListener('click', () => { sfx.tock(); menu(); });
+  const tb = document.getElementById('themeBtn'), sb = document.getElementById('soundBtn');
+  try { const t = localStorage.getItem('lifegame-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  const applyTheme = () => { const d = root.dataset.theme === 'dark'; P = d ? PALS.dark : PALS.light; tb.setAttribute('aria-pressed', d); tb.setAttribute('aria-label', d ? 'switch to light mode' : 'switch to dark mode'); tb.title = d ? 'lights on' : 'lights off'; };
+  applyTheme();
+  tb.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('lifegame-theme', root.dataset.theme); } catch (e) {} applyTheme(); sfx.rustle(); });
+  let son = false; const paintS = () => { sb.setAttribute('aria-pressed', son); sb.setAttribute('aria-label', son ? 'turn sound off' : 'turn sound on'); sb.title = son ? 'sound on' : 'sound off'; };
+  paintS(); sb.addEventListener('click', () => { son = !son; sfx.on = son; if (son) sfx.tock(); paintS(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
+
+  fit(); menu(); startLoop();
+  window.__game = { LV, get S() { return S; } };
+})();
+</script>
+</body>
+</html>

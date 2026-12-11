@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sai · live shelf</title>
+<meta name="description" content="Things Sai made with Claude. Open one. Play with it.">
+<style>
+  :root{--bg:#fbf4f2;--ink:#2b1a1a;--soft:#7a5c58;--coral:#e8857c;--pastel:#f4a6a0;--card:#fff;}
+  @media (prefers-color-scheme:dark){:root{--bg:#1c1313;--ink:#f6e9e6;--soft:#c9a9a4;--card:#271b1b;}}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:17px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:56px 20px 80px}
+  main{max-width:960px;margin:0 auto}
+  pre{font:12px/1.15 ui-monospace,Menlo,monospace;color:var(--coral);overflow:auto;margin-bottom:28px}
+  h1{font-size:clamp(32px,6vw,56px);letter-spacing:-.03em;line-height:1.02}
+  .sub{color:var(--soft);margin:12px 0 40px;max-width:520px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  a.card{display:block;background:var(--card);border:1.5px solid color-mix(in srgb,var(--pastel) 55%,transparent);border-radius:18px;padding:22px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+  a.card:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--coral)}
+  .e{font-size:30px}
+  h2{font-size:20px;margin:10px 0 4px;letter-spacing:-.01em}
+  p{color:var(--soft);font-size:15px}
+  .go{display:inline-block;margin-top:14px;color:var(--coral);font-weight:600;font-size:14px}
+  footer{margin-top:56px;color:var(--soft);font-size:14px}
+  footer a{color:var(--coral)}
+</style>
+</head>
+<body>
+<main>
+<pre aria-hidden="true">
+  ┌─────────────────────────────┐
+  │  🟥 LIVE   sai's shelf       │
+  │  open one. poke it. steal it.│
+  └─────────────────────────────┘</pre>
+<h1>things i made with claude.</h1>
+<p class="sub">Small pages from my artifacts. Each one runs right in your browser. No sign-in, no install.</p>
+
+<div class="grid">
+  <a class="card" href="sai-exe/"><div class="e">📺</div><h2>sai.exe on a CRT</h2><p>Me, as live ASCII on an old TV. Swap the character sets. Turn up the vibes.</p><span class="go">boot it →</span></a>
+  <a class="card" href="life-game/"><div class="e">🎲</div><h2>the life game</h2><p>Tiny stick-figure games about game theory and irrational humans. Axelrod's league, remixed.</p><span class="go">pick a fighter →</span></a>
+  <a class="card" href="sound-sheet/"><div class="e">🔊</div><h2>sloosh sound sheet</h2><p>Every UI sound made in code. No audio files. A little different every click.</p><span class="go">hear it →</span></a>
+  <a class="card" href="apple-dna/"><div class="e">🍎</div><h2>sloosh, with apple dna</h2><p>A generative media app that feels like it shipped from Cupertino. Large titles, glass tabs, sheets.</p><span class="go">tap around →</span></a>
+  <a class="card" href="careers/"><div class="e">🚀</div><h2>jetpacks for creativity</h2><p>The ShopOS careers page as a choose-your-own adventure. Bicycle to the 1961 rocket belt.</p><span class="go">strap in →</span></a>
+  <a class="card" href="content-factory/"><div class="e">🏭</div><h2>content factory</h2><p>One brief becomes a week of content. A low-text, motion-led landing page.</p><span class="go">watch it run →</span></a>
+  <a class="card" href="inkline/"><div class="e">✒️</div><h2>inkline field guide</h2><p>My design system. Squiggly shading, clear explainers, minimal text. Starter files included.</p><span class="go">read the guide →</span></a>
+</div>
+
+<footer>made by <a href="https://5aitec.com">sai</a> · more on <a href="https://github.com/saitec">github.com/saitec</a><br>p.s. view source. steal the good bits.</footer>
+</main>
+</body>
+</html>

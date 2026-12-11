@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Inkline Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inkline.css">
+<!-- ===== chrome ===== -->
+<a class="il-mark" href="#top" aria-label="Inkline home">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 9c-2 4 2 7 0 11s2 7 0 11M20 8c-2 4 2 8 0 12s2 8 0 12M26 9c-2 4 2 7 0 11s2 7 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span>Inkline</span>
+</a>
+<nav class="il-nav label" aria-label="Sections">
+  <a href="#guide" aria-current="true">Field guide</a>
+  <svg class="glyph" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6c3-6 5 6 8 0s5 6 8 0 5 6 8 0 5 6 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <a href="#collection" class="hide-sm">Collection</a>
+</nav>
+<div class="il-rail" aria-hidden="true"></div>
+<div class="il-dock"><button data-il="theme"></button><button data-il="motion"></button></div>
+
+<main id="top">
+
+<!-- ===== 01 hero: night, smoke field, cloud edge rising into paper ===== -->
+<section class="scene" data-scene data-tone="night" id="guide">
+  <div class="fill" data-field="mist" data-dir="h" data-animate data-gap="10" data-amp="6" data-wave="260" data-noise="1" data-level=".18" data-scale="1.4" data-color="--bone" style="opacity:.13"></div>
+  <div data-depth="-.25" style="position:relative;z-index:2">
+    <h1 class="display" data-reveal="slice"><span class="pre">The</span>Inkline<br>Field guide</h1>
+  </div>
+  <div data-edge="cloud" data-h="180" data-depth="-.3" class="fill" style="top:auto;height:180px;bottom:0"></div>
+</section>
+
+<!-- ===== 02 comic panels: one idea, three beats ===== -->
+<section class="scene" data-scene data-tone="paper">
+  <div class="comic">
+    <div class="panel span-8 tall" data-reveal="tilt" style="--rz:-.6deg" data-tone="paper">
+      <div class="fill" data-field="fade-down" data-gap="7" data-max=".7" data-noise=".7"></div>
+      <svg viewBox="0 0 400 300" class="fill" preserveAspectRatio="xMidYMid meet" style="z-index:1">
+        <circle cx="200" cy="140" r="78" data-engrave="sphere" data-gap="5" data-under="--bg"/>
+      </svg>
+      <p class="cap" data-pos="tl" data-reveal="slip">An idea floats in the <em>dark</em>. Nobody sees it yet.</p>
+      <div class="panel panel--inset" data-reveal="pop" style="right:-10px;bottom:24px;--rz:1.2deg" data-tone="red">
+        <div class="fill" data-field="flat" data-level=".28" data-gap="5" data-color="--night"></div>
+      </div>
+    </div>
+    <div class="panel span-4 tall" data-reveal="tilt" style="--rz:.8deg" data-tone="night" data-speed="streak" data-count="70" data-color="--bone">
+      <svg viewBox="0 0 100 100" class="fill" style="z-index:1"><circle cx="58" cy="46" r="14" data-engrave="sphere" data-gap="4" data-under="--bg" data-ink="--bone"/></svg>
+      <p class="cap" data-pos="bl" data-reveal="slip">Then it <em>moves</em>.</p>
+    </div>
+    <div class="panel span-12" data-reveal="tilt" style="--rz:-.3deg;min-height:180px" data-tone="paper">
+      <div class="fill" data-ridge="peaks" data-rows="14" data-amp="70"></div>
+      <p class="cap" data-pos="mr" data-reveal="slip">And it lands somewhere <em>real</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 the squiggle field, four tones ===== -->
+<section class="scene" data-scene data-tone="paper">
+  <div class="wrap">
+    <h2 class="display display--md" data-reveal="slice" style="margin-bottom:40px">Every line<br>is a tone</h2>
+    <div class="comic">
+      <figure class="panel span-6" data-reveal="rise" data-tone="paper" style="margin:0;min-height:260px"><div class="fill" data-field="fade-down" data-gap="7"></div><span class="label label-in cap" style="position:absolute">fade-down</span></figure>
+      <figure class="panel span-6" data-reveal="rise" data-tone="paper" style="margin:0;min-height:260px"><div class="fill" data-field="mist" data-gap="6" data-animate></div><span class="cap label-in" style="position:absolute">mist · animated</span></figure>
+      <figure class="panel span-6" data-reveal="rise" data-tone="oxblood" style="margin:0;min-height:260px"><div class="fill" data-field="grain" data-gap="16" data-amp="4" data-color="--night-2"></div><span class="cap label-in" style="position:absolute">grain on oxblood</span></figure>
+      <figure class="panel span-6" data-reveal="rise" data-tone="paper" style="margin:0;min-height:260px"><div class="fill" data-field="band" data-dir="h" data-gap="6" data-amp="3"></div><span class="cap label-in" style="position:absolute">band · horizontal</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 explainer flow: panels + squiggle arrows ===== -->
+<section class="scene" data-scene data-tone="paper">
+  <div class="wrap" style="display:grid;gap:44px;justify-items:center">
+    <h2 class="display display--md" data-reveal="slice">How it ships</h2>
+    <div class="flow">
+      <svg class="il-links" data-links="#f1>#f2, #f2>#f3, #f3>#f4" data-reveal="draw"></svg>
+      <figure id="f1" class="panel" data-reveal="pop" style="--rz:-1deg" data-tone="paper"><svg viewBox="0 0 100 100" class="fill"><rect x="28" y="20" width="44" height="60" data-engrave="flat" data-dir="h" data-level=".3" data-gap="5"/></svg></figure>
+      <figure id="f2" class="panel" data-reveal="pop" style="--rz:.8deg" data-tone="paper"><svg viewBox="0 0 100 100" class="fill"><polygon points="50,18 80,34 50,50 20,34" data-engrave="flat" data-level=".12" data-gap="4"/><polygon points="20,34 50,50 50,84 20,68" data-engrave="flat" data-level=".5" data-gap="4"/><polygon points="50,50 80,34 80,68 50,84" data-engrave="flat" data-level=".9" data-gap="4"/></svg></figure>
+      <figure id="f3" class="panel" data-reveal="pop" style="--rz:-.6deg" data-tone="paper"><svg viewBox="0 0 100 100" class="fill"><circle cx="50" cy="50" r="28" data-engrave="sphere" data-gap="4"/></svg></figure>
+      <figure id="f4" class="panel" data-reveal="pop" style="--rz:1deg" data-tone="red"><svg viewBox="0 0 100 100" class="fill"><rect x="38" y="16" width="24" height="68" rx="9" data-engrave="cylinder" data-under="--pop-1" data-gap="4" data-ink="--night"/></svg></figure>
+    </div>
+    <div class="flow-labels label">
+      <span data-reveal="rise">Brief</span><span data-reveal="rise">Build</span><span data-reveal="rise">Review</span><span data-reveal="rise" class="label--red">Ship</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04b prototype: product UI in the same ink ===== -->
+<section class="scene" data-scene data-tone="paper" id="proto">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,4vw,56px)">
+    <svg class="il-links" data-links="#c1>#u-tabs, #c2>#u-meter, #c3>#u-btn" data-reveal="draw" data-amp="4"></svg>
+    <div style="display:grid;gap:150px;justify-items:end;align-self:start;margin-top:12vh">
+      <p class="cap" id="c1" data-reveal="slip">Tabs carry a <em>squiggle</em>.</p>
+      <p class="cap" id="c2" data-reveal="slip">Progress is a <em>wave</em>.</p>
+    </div>
+    <div class="device" data-reveal="tilt" data-tone="paper">
+      <div class="bar"></div>
+      <div class="body">
+        <div class="row"><h3 class="title grow">Briefs</h3><span class="chip chip--red">3 new</span></div>
+        <div class="tabs" role="tablist" id="u-tabs"><button role="tab" aria-selected="true">Today</button><button role="tab" aria-selected="false">Week</button><button role="tab" aria-selected="false">All</button></div>
+        <div class="card row"><div class="thumb"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="15" data-engrave="sphere" data-gap="3"/></svg></div><div class="grow"><p class="label" style="margin:0">Spring drop</p><p class="small mute" style="margin:4px 0 0">Due Fri</p></div></div>
+        <div class="card row"><div class="thumb" data-tone="red"><svg viewBox="0 0 52 52"><rect x="19" y="9" width="14" height="34" rx="5" data-engrave="cylinder" data-gap="3" data-under="--pop-2" data-ink="--night"/></svg></div><div class="grow"><p class="label" style="margin:0">Mint relaunch</p><p class="small mute" style="margin:4px 0 0">In review</p></div></div>
+        <div id="u-meter"><div class="row label" style="justify-content:space-between"><span>Shipped</span><span class="label--red">68%</span></div>
+          <svg class="meter" style="--v:.68" viewBox="0 0 300 14" preserveAspectRatio="none"><path class="track" pathLength="1" d="M2 7 Q 9.5 1 17 7 T 32 7 T 47 7 T 62 7 T 77 7 T 92 7 T 107 7 T 122 7 T 137 7 T 152 7 T 167 7 T 182 7 T 197 7 T 212 7 T 227 7 T 242 7 T 257 7 T 272 7 T 287 7 T 298 7"/><path class="fill" pathLength="1" d="M2 7 Q 9.5 1 17 7 T 32 7 T 47 7 T 62 7 T 77 7 T 92 7 T 107 7 T 122 7 T 137 7 T 152 7 T 167 7 T 182 7 T 197 7 T 212 7 T 227 7 T 242 7 T 257 7 T 272 7 T 287 7 T 298 7"/></svg></div>
+        <div class="row"><span class="label grow">Auto-ship</span><button class="toggle" role="switch" aria-checked="true" aria-label="Auto-ship" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true')"></button></div>
+        <button class="btn btn--ink" id="u-btn" onclick="Inkline.toast('App <em>published</em>.')">Build my app</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:80px;justify-items:start;align-self:start;margin-top:44vh">
+      <p class="cap" id="c3" data-reveal="slip">One <em>ink</em> button per screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 data: engraved bars + ridgeline ===== -->
+<section class="scene" data-scene data-tone="paper">
+  <div class="wrap comic">
+    <figure class="panel span-7" data-reveal="tilt" data-tone="paper" style="margin:0;min-height:380px;padding:24px">
+      <svg viewBox="0 0 520 330" style="width:100%;height:auto;position:relative">
+        <line x1="20" y1="290" x2="500" y2="290" style="stroke:var(--fg)" stroke-width="2"/>
+        <rect x="40"  y="190" width="70" height="100" data-engrave="cylinder" data-gap="4"/>
+        <rect x="150" y="150" width="70" height="140" data-engrave="cylinder" data-gap="4"/>
+        <rect x="260" y="120" width="70" height="170" data-engrave="cylinder" data-gap="4"/>
+        <rect x="370" y="40"  width="70" height="250" style="fill:var(--red);stroke:var(--fg)" stroke-width="2"/>
+        <g style="font:400 40px var(--f-display);fill:var(--fg)" text-anchor="middle"><text x="75" y="178">12</text><text x="185" y="138">19</text><text x="295" y="108">24</text><text x="405" y="30" style="fill:var(--accent)">41</text></g>
+        <g style="font:800 10px var(--f-ui);letter-spacing:.04em;fill:var(--fg)" text-anchor="middle"><text x="75" y="312">JAN</text><text x="185" y="312">FEB</text><text x="295" y="312">MAR</text><text x="405" y="312">APR</text></g>
+      </svg>
+      <p class="cap" data-pos="tl" data-reveal="slip"><em>April</em> doubled.</p>
+    </figure>
+    <figure class="panel span-5" data-reveal="tilt" data-tone="paper" style="margin:0;min-height:380px">
+      <div class="fill" data-ridge data-amp="46" data-highlight="3"
+           data-data='[[0,.1,.3,.2,.1,0,0],[0,.2,.5,.3,.1,0,0],[0,.1,.4,.6,.3,.1,0],[0,0,.2,.5,.9,.4,0],[0,0,.1,.3,.5,.3,0]]'
+           data-labels="Mon|Tue|Wed|Thu|Fri" style="inset:24px"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 06 big number: speed lines ===== -->
+<section class="scene" data-scene data-tone="night" data-speed="radial" data-count="120" data-color="--bone">
+  <div style="position:relative;z-index:2;text-align:center;display:grid;gap:18px;justify-items:center">
+    <p class="num" data-reveal="slice">3x</p>
+    <p class="cap cap--lg" data-reveal="slip">Faster from <em>brief</em> to launch.</p>
+  </div>
+</section>
+
+<!-- ===== 07 pinned dolly: panels fly toward the camera ===== -->
+<section class="scene scene--pin" data-scene data-tone="paper" style="--len:320vh" data-rest=".5">
+  <div class="stage">
+    <div class="layer" style="--z0:-1400px;--dz:1700px;--o0:3.2;--do:-3.4">
+      <div class="panel" data-tone="night" style="width:min(56vw,620px);aspect-ratio:16/10;min-height:0"><div class="fill" data-field="mist" data-gap="8" data-color="--bone" data-animate></div></div>
+    </div>
+    <div class="layer" style="--z0:-2600px;--dz:2600px;--x0:-14vw;--o0:-.2;--do:2.4">
+      <div class="panel" data-tone="red" style="width:min(40vw,440px);aspect-ratio:4/5;min-height:0;--rz:-2deg"><div class="fill" data-field="fade-up" data-gap="7" data-color="--night"></div></div>
+    </div>
+    <div class="layer" style="--z0:-3600px;--dz:3500px;--x0:16vw;--o0:-1.6;--do:2.8">
+      <div class="panel" data-tone="paper" style="width:min(44vw,480px);aspect-ratio:1;min-height:0;--rz:1.5deg"><svg viewBox="0 0 100 100" class="fill"><circle cx="50" cy="50" r="34" data-engrave="sphere" data-gap="3.2"/></svg></div>
+    </div>
+    <p class="cap cap--lg" data-at="0-.3" style="position:absolute;left:5%;bottom:10%">The camera moves. <em>You</em> just scroll.</p>
+    <p class="cap cap--lg" data-at=".34-.66" style="position:absolute;right:5%;top:16%">Each panel sits at its own <em>depth</em>.</p>
+    <p class="cap cap--lg" data-at=".7-1" style="position:absolute;left:6%;top:18%">Depth makes it <em>3D</em>.</p>
+  </div>
+</section>
+
+<!-- ===== 08 hold: optional, never blocking ===== -->
+<section class="scene" data-scene data-tone="oxblood" id="hold-scene">
+  <div class="fill" data-field="grain" data-gap="18" data-amp="5" data-color="--night-2"></div>
+  <p class="cap" data-pos="tl" data-reveal="slip">Press and <em>hold</em>. Or keep scrolling.</p>
+  <h2 class="display reveal-on-hold" style="position:relative;z-index:2;color:var(--bone)">There<br>it is</h2>
+  <button class="hold" data-follow data-hold="#hold-scene">Hold &amp;<br>reveal</button>
+</section>
+
+<!-- ===== 09 curtain: the line takes over (pinned) ===== -->
+<section class="scene scene--pin" data-scene data-tone="paper" style="--len:220vh" data-rest=".55" data-chrome-flip=".5">
+  <div class="stage" data-field="curtain" data-progress="scroll" data-gap="7" data-noise="1">
+    <h2 class="display" style="position:relative;z-index:2;color:#fff;mix-blend-mode:difference">The line<br>takes over</h2>
+  </div>
+</section>
+
+<!-- ===== 10 collection: object over giant type ===== -->
+<section class="scene" data-scene data-tone="red" id="collection">
+  <p class="label" style="position:absolute;left:4%;top:50%;translate:0 -50%;text-align:center;max-width:9ch">Night<br>shift</p>
+  <p class="label" style="position:absolute;right:4%;top:50%;translate:0 -50%;text-align:center;max-width:9ch">Early<br>bird</p>
+  <div style="position:relative;display:grid;place-items:center;width:100%" data-tilt="4">
+    <h2 class="didone" data-reveal="slice" data-z="-40" style="color:var(--bone)">Blue<br>Hour<br>&amp; Ink</h2>
+    <svg viewBox="0 0 120 300" data-z="60" style="position:absolute;height:86%;max-height:620px;width:auto;top:7%">
+      <rect x="44" y="6" width="32" height="36" rx="6" data-engrave="cylinder" data-gap="3" data-ink="--night" data-under="--bone"/>
+      <rect x="24" y="40" width="72" height="250" rx="22" data-engrave="cylinder" data-under="--pop-1" data-gap="4" data-ink="--night"/>
+      <rect x="24" y="150" width="72" height="34" style="fill:var(--oxblood);stroke:var(--night-2)" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="spec" style="position:absolute;bottom:7%;left:0;right:0;color:var(--bone)" data-reveal="rise">
+    <span class="label">Inkline<br>N.01</span><i></i><span class="label">12 scenes<br>0 bloat</span>
+  </div>
+</section>
+
+<!-- ===== 11 close ===== -->
+<section class="scene" data-scene data-tone="paper" style="min-height:80vh">
+  <div class="flank">
+    <p class="label label--red">Inkline<br>system</p>
+    <h2 class="display display--md" data-reveal="slice">More scenes<br>forthcoming</h2>
+    <p class="label label--red">Field<br>guide</p>
+  </div>
+  <div class="row" style="position:absolute;bottom:10%;left:0;right:0;justify-content:center;flex-wrap:wrap;gap:18px">
+    <a class="btn" href="deck.html">Open the deck</a><a class="btn btn--ink" href="starter.html">Open the starter</a>
+  </div>
+</section>
+<footer data-tone="night" style="padding:48px clamp(16px,5vw,72px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start">
+  <span style="font-family:var(--f-display);font-size:34px">Inkline</span>
+  <span class="label" style="display:grid;gap:10px;text-align:right">Made with squiggles<span class="mute" style="font-weight:500">Light · dark · motion off</span></span>
+</footer>
+</main>
+
+<script src="inkline.js"></script>
+
+</body></html>

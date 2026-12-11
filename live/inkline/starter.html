@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inkline Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inkline.css">
+</head><body>
+<a class="il-mark" href="#top" aria-label="Home">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 9c-2 4 2 7 0 11s2 7 0 11M20 8c-2 4 2 8 0 12s2 8 0 12M26 9c-2 4 2 7 0 11s2 7 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span>Subject</span>
+</a>
+<nav class="il-nav label" aria-label="Sections">
+  <a href="#top" aria-current="true">Story</a>
+  <svg class="glyph" width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6c3-6 5 6 8 0s5 6 8 0 5 6 8 0 5 6 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <a href="#end" class="hide-sm">Next</a>
+</nav>
+<div class="il-rail" aria-hidden="true"></div>
+<div class="il-dock"><button data-il="theme"></button><button data-il="motion"></button></div>
+
+<main id="top">
+  <!-- 1 · hero: night, smoke, cloud edge -->
+  <section class="scene" data-scene data-tone="night">
+    <div class="fill" data-field="mist" data-dir="h" data-animate data-gap="10" data-amp="6" data-wave="260" data-noise="1" data-level=".18" data-scale="1.4" data-color="--bone" style="opacity:.13"></div>
+    <div data-depth="-.25" style="position:relative;z-index:2"><h1 class="display" data-reveal="slice"><span class="pre">The</span>Big idea<br>in four words</h1></div>
+    <div data-edge="cloud" data-h="170" data-depth="-.3" class="fill" style="top:auto;height:170px;bottom:0"></div>
+  </section>
+
+  <!-- 2 · panels: one idea, three beats -->
+  <section class="scene" data-scene data-tone="paper">
+    <div class="comic">
+      <div class="panel span-8 tall" data-reveal="tilt" style="--rz:-.6deg" data-tone="paper">
+        <div class="fill" data-field="fade-down" data-gap="7" data-max=".7"></div>
+        <svg viewBox="0 0 400 300" class="fill" style="z-index:1"><circle cx="200" cy="140" r="78" data-engrave="sphere" data-gap="5" data-under="--bg"/></svg>
+        <p class="cap" data-pos="tl" data-reveal="slip">Beat one sets the <em>scene</em>.</p>
+      </div>
+      <div class="panel span-4 tall" data-reveal="tilt" style="--rz:.8deg" data-tone="night" data-speed="streak" data-count="70" data-color="--bone">
+        <p class="cap" data-pos="bl" data-reveal="slip">Beat two <em>moves</em>.</p>
+      </div>
+      <div class="panel span-12" data-reveal="tilt" style="min-height:180px" data-tone="paper">
+        <div class="fill" data-ridge="peaks" data-rows="14" data-amp="70"></div>
+        <p class="cap" data-pos="mr" data-reveal="slip">Beat three <em>lands</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · close -->
+  <section class="scene" data-scene data-tone="paper" id="end" style="min-height:80vh">
+    <div class="flank">
+      <p class="label label--red">Left<br>label</p>
+      <h2 class="display display--md" data-reveal="slice">One line<br>to remember</h2>
+      <p class="label label--red">Right<br>label</p>
+    </div>
+  </section>
+  <footer data-tone="night" style="padding:48px clamp(16px,5vw,72px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <span style="font-family:var(--f-display);font-size:34px">Subject</span>
+    <span class="label">Credit line</span>
+  </footer>
+</main>
+
+<script src="inkline.js"></script>
+</body></html>
