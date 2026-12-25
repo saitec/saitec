@@ -58,7 +58,7 @@ Smarter machines on one side. Fewer screens between them and your brain on the o
 ### 🕹️ press play (all live, all in your browser)
 
 ```
-   🚗 folio-2026 ─────────── my folio is a world you drive through
+   🚗 racing-sim ─────────── my folio is a world you drive through
    🛺 bangalore-starter-kit ─ the real Bangalore as a video game. 48 startups. cheat codes.
    🐑 herd-unherd ────────── touch a grey sheep. it turns into a disco ball.
    ⏰ time ───────────────── drive a tiny car to my clock. grab a slot.
@@ -68,7 +68,7 @@ Smarter machines on one side. Fewer screens between them and your brain on the o
 
 | | play it | read it |
 |---|---|---|
-| 🚗 | [**drive my folio →**](https://saitec.github.io/folio-2026/) | [folio-2026](https://github.com/saitec/folio-2026) · a Saitec rebuild of Bruno Simon's open-source folio |
+| 🚗 | [**drive my folio →**](https://saitec.github.io/racing-sim/) | [racing-sim](https://github.com/saitec/racing-sim) · a Saitec rebuild of Bruno Simon's open-source folio |
 | 🛺 | [**play Bangalore →**](https://saitec.github.io/bangalore-starter-kit/) | [bangalore-starter-kit](https://github.com/saitec/bangalore-starter-kit) · three.js + OpenStreetMap, no build step |
 | 🐑 | [**unherd a sheep →**](https://github.com/saitec/herd-unherd) | [herd-unherd](https://github.com/saitec/herd-unherd) · the Herdunherd gaming experience |
 | ⏰ | [**book a slot →**](https://time.5aitec.com) | [time](https://github.com/saitec/time) · my calendar, as a tiny driving game |
